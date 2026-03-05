@@ -1,15 +1,18 @@
 import tkinter as tk
 from tkinter import ttk
 import pandas as pd
+from PIL import Image, ImageTk
 
 # doc file du lieu
 df = pd.read_csv("data.csv", sep = "," , header = 0 , index_col = None)
 
 root = tk.Tk()
-root.title("QLTK HTTH Manager")
+root.title("QLTK HTTH Manager - Lút Kì")
 root.geometry("900x500")
+img = Image.open("logo.png")
+img = img.resize((200,200))
 
-
+logo = ImageTk.PhotoImage(img)
 
 # ===== LEFT FRAME (TABLE) =====
 
@@ -26,7 +29,7 @@ for acc in df.itertuples():
     So += 1
     tree.insert("", "end", values=(
         So,
-        acc.id,
+        "#" + str(acc.id),
         acc.tk,
         acc.server,
         f'{acc.width}x{acc.height}',
@@ -115,5 +118,10 @@ tk.Button(btn_frame, text="Xóa", width=8).grid(row=0,column=2,padx=2)
 tk.Button(btn_frame, text="Mở tất cả", width=8).grid(row=2,column=0,padx=2)
 tk.Button(btn_frame, text="Đăng nhập", width=8).grid(row=2,column=1,padx=2)
 tk.Button(btn_frame, text="Đóng", width=8).grid(row=2,column=2,padx=2)
+
+# logo
+
+img_label = tk.Label(right_frame, image=logo)
+img_label.pack()
 
 root.mainloop()
